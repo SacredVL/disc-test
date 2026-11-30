@@ -1,5 +1,5 @@
 // Шаблоны трёх писем серии. Таблицы и инлайн-стили, чтобы письма одинаково выглядели в Gmail, Outlook и Apple Mail.
-import { CONFIG, STYLES, STYLE_ORDER, OPPOSITE, fmt, intensity } from '../../lib/content.js';
+import { CONFIG, STYLES, STYLE_ORDER, OPPOSITE, fmt, intensity, typoHtml } from '../../lib/content.js';
 
 const FONT = "-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
 const INK = '#1A2130';
@@ -20,7 +20,7 @@ const logo = `<table role="presentation" cellpadding="0" cellspacing="0" style="
   <td style="width:10px;height:10px;background:${STYLES.S.color};border-radius:0 0 10px 0;font-size:1px;line-height:1px;">&nbsp;</td></tr></table>`;
 
 function layout({ preheader, content, unsubUrl, siteUrl }) {
-  return `<!DOCTYPE html>
+  return typoHtml(`<!DOCTYPE html>
 <html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light"><meta name="supported-color-schemes" content="light"><title>${esc(CONFIG.brand)}</title></head>
 <body style="margin:0;padding:0;background:${MIST};">
@@ -39,7 +39,7 @@ function layout({ preheader, content, unsubUrl, siteUrl }) {
   </table>
 </td></tr>
 </table>
-</body></html>`;
+</body></html>`);
 }
 
 const h1 = (t) => `<h1 style="margin:0 0 6px;font-size:30px;line-height:1.15;color:${INK};font-weight:700;letter-spacing:-0.5px;">${t}</h1>`;
@@ -120,7 +120,7 @@ export function emailResult({ r, name, resultUrl, siteUrl, unsubUrl, nextLabel }
   ].join('\n');
   return {
     subject: `Ваш результат DISC: ${r.flat ? 'рівний профіль' : `${r.letters}, ${r.name.toLowerCase()}`}`,
-    html: layout({ preheader: `${r.tagline}. Профіль за чотирма стилями, сильні сторони й ризики.`, content, unsubUrl, siteUrl }),
+    html: layout({ preheader: `${r.tagline}. Профіль за чотирма стилями, сильні сторони та ризики.`, content, unsubUrl, siteUrl }),
     text,
   };
 }
@@ -162,7 +162,7 @@ export function emailManage({ r, name, resultUrl, siteUrl, unsubUrl, nextLabel }
   ].join('\n');
   return {
     subject: `Ваш стиль керівництва: ${P.name.toLowerCase()}`,
-    html: layout({ preheader: 'Як ви ставите завдання й даєте зворотний зв’язок, що відбувається під тиском, і практика на тиждень.', content, unsubUrl, siteUrl }),
+    html: layout({ preheader: 'Як ви ставите завдання та даєте зворотний зв’язок, що відбувається під тиском, і практика на тиждень.', content, unsubUrl, siteUrl }),
     text,
   };
 }

@@ -2,7 +2,7 @@
 // GET  -> страница с кнопкой подтверждения (почтовые сканеры ходят по ссылкам, поэтому сразу не отписываем)
 // POST -> отписка: отменяем запланированные письма серии и ставим контакту unsubscribed: true.
 //         Сюда же приходит отписка в один клик из Gmail и Apple Mail (заголовок List-Unsubscribe-Post).
-import { CONFIG } from '../lib/content.js';
+import { CONFIG, typoHtml } from '../lib/content.js';
 import { env } from './_lib/config.js';
 import { createResend } from './_lib/resend.js';
 import { verifyToken } from './_lib/token.js';
@@ -50,8 +50,8 @@ function page(res, status, title, text, extra = '') {
 <div style="min-height:100vh;display:grid;place-items:center;padding:24px;box-sizing:border-box">
 <div style="max-width:460px;text-align:center">
 <svg width="44" height="44" viewBox="0 0 32 32" aria-hidden="true" style="margin-bottom:22px"><path d="M16 16V2A14 14 0 0 0 2 16Z" fill="#C8452D"/><path d="M16 16V2a14 14 0 0 1 14 14Z" fill="#E0A21B"/><path d="M16 16h14a14 14 0 0 1-14 14Z" fill="#3E8E63"/><path d="M16 16v14A14 14 0 0 1 2 16Z" fill="#2F64A8"/></svg>
-<h1 style="font-size:34px;font-weight:650;letter-spacing:-0.03em;line-height:1.1;margin:0 0 14px">${esc(title)}</h1>
-<p style="color:#465062;font-size:17px;line-height:1.55;margin:0">${text}</p>${extra}
+<h1 style="font-size:34px;font-weight:650;letter-spacing:-0.03em;line-height:1.1;margin:0 0 14px">${typoHtml(esc(title))}</h1>
+<p style="color:#465062;font-size:17px;line-height:1.55;margin:0">${typoHtml(text)}</p>${extra}
 <p style="margin-top:30px;font-size:15px"><a href="/" style="color:#6B7484">На головну</a></p>
 </div></div></body></html>`);
 }
