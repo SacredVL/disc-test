@@ -10,7 +10,7 @@ const MIST = '#EEF1F4';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
-const hello = (name) => (name ? `Здравствуйте, ${esc(name)}!` : 'Здравствуйте!');
+const hello = (name) => (name ? `Вітаємо, ${esc(name)}!` : 'Вітаємо!');
 
 // Логотип: круг DISC из четырёх цветных четвертей (таблица, потому что SVG в Gmail не показывается).
 const logo = `<table role="presentation" cellpadding="0" cellspacing="0" style="display:inline-table;vertical-align:-5px;margin-right:9px;"><tr>
@@ -21,7 +21,7 @@ const logo = `<table role="presentation" cellpadding="0" cellspacing="0" style="
 
 function layout({ preheader, content, unsubUrl, siteUrl }) {
   return `<!DOCTYPE html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light"><meta name="supported-color-schemes" content="light"><title>${esc(CONFIG.brand)}</title></head>
 <body style="margin:0;padding:0;background:${MIST};">
 <div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent;">${esc(preheader)}</div>
@@ -33,8 +33,8 @@ function layout({ preheader, content, unsubUrl, siteUrl }) {
       ${content}
     </td></tr>
     <tr><td style="padding:20px 6px 0;font-family:${FONT};font-size:12px;line-height:1.6;color:${MUTED};">
-      Вы получили это письмо, потому что прошли тест DISC на <a href="${esc(siteUrl)}" style="color:${MUTED};">${esc(siteUrl.replace(/^https?:\/\//, ''))}</a> и оставили почту.<br>
-      <a href="${esc(unsubUrl)}" style="color:${MUTED};">Отписаться</a>
+      Ви отримали цей лист, бо пройшли тест DISC на <a href="${esc(siteUrl)}" style="color:${MUTED};">${esc(siteUrl.replace(/^https?:\/\//, ''))}</a> і залишили пошту.<br>
+      <a href="${esc(unsubUrl)}" style="color:${MUTED};">Відписатися</a>
     </td></tr>
   </table>
 </td></tr>
@@ -94,33 +94,33 @@ export function emailResult({ r, name, resultUrl, siteUrl, unsubUrl, nextLabel }
   const scale = Math.max(12, ...STYLE_ORDER.map((k) => Math.abs(r.scores[k])));
   const content = `
     ${p(hello(name))}
-    ${p('Спасибо, что прошли тест DISC. Вот ваш результат, сохраните письмо, чтобы он был под рукой.')}
+    ${p('Дякуємо, що пройшли тест DISC. Ось ваш результат, збережіть лист, щоб він був під рукою.')}
     ${hr()}
     <div style="padding-top:22px;">${letters(r)}${h1(esc(r.name))}
     <div style="font-size:16px;color:${INK2};margin-bottom:16px;">${esc(r.tagline)}</div></div>
     ${p(esc(r.desc))}
-    ${h2('Ваш профиль')}
-    ${p('Чем длиннее полоса вправо, тем сильнее стиль проявляется сейчас. Сумма баллов всегда равна нулю.', `font-size:14px;color:${MUTED};`)}
+    ${h2('Ваш профіль')}
+    ${p('Що довша смуга праворуч, то сильніше стиль проявляється зараз. Сума балів завжди дорівнює нулю.', `font-size:14px;color:${MUTED};`)}
     ${r.sorted.map((k) => profileRow(k, r.scores[k], scale)).join('')}
-    ${h2('Сильные стороны')}
+    ${h2('Сильні сторони')}
     ${list(strengths.map(esc), '+', STYLES.S.ink, STYLES.S.soft)}
-    ${h2('На что обратить внимание')}
+    ${h2('На що звернути увагу')}
     ${list(risks.map(esc), '!', STYLES.D.ink, STYLES.D.soft)}
-    ${button(resultUrl, 'Открыть результат на сайте')}
-    ${p(`${cap(nextLabel)} пришлём второе письмо: как ваш стиль проявляется в управлении, что происходит под давлением и одна практика на неделю.`, `font-size:14px;color:${MUTED};margin-top:18px;`)}`;
+    ${button(resultUrl, 'Відкрити результат на сайті')}
+    ${p(`${cap(nextLabel)} надішлемо другий лист: як ваш стиль проявляється в керівництві, що відбувається під тиском, і одна практика на тиждень.`, `font-size:14px;color:${MUTED};margin-top:18px;`)}`;
   const text = [
     hello(name), '',
-    'Спасибо, что прошли тест DISC. Ваш результат:', '',
+    'Дякуємо, що пройшли тест DISC. Ваш результат:', '',
     `${r.letters}: ${r.name}`, r.tagline, '', r.desc, '',
-    'ПРОФИЛЬ', ...textProfile(r), '',
-    'СИЛЬНЫЕ СТОРОНЫ', ...strengths.map((s) => `+ ${s}`), '',
-    'НА ЧТО ОБРАТИТЬ ВНИМАНИЕ', ...risks.map((s) => `! ${s}`), '',
-    `Результат на сайте: ${resultUrl}`, '',
-    `Отписаться: ${unsubUrl}`,
+    'ПРОФІЛЬ', ...textProfile(r), '',
+    'СИЛЬНІ СТОРОНИ', ...strengths.map((s) => `+ ${s}`), '',
+    'НА ЩО ЗВЕРНУТИ УВАГУ', ...risks.map((s) => `! ${s}`), '',
+    `Результат на сайті: ${resultUrl}`, '',
+    `Відписатися: ${unsubUrl}`,
   ].join('\n');
   return {
-    subject: `Ваш результат DISC: ${r.flat ? 'ровный профиль' : `${r.letters}, ${r.name.toLowerCase()}`}`,
-    html: layout({ preheader: `${r.tagline}. Профиль по четырём стилям, сильные стороны и риски.`, content, unsubUrl, siteUrl }),
+    subject: `Ваш результат DISC: ${r.flat ? 'рівний профіль' : `${r.letters}, ${r.name.toLowerCase()}`}`,
+    html: layout({ preheader: `${r.tagline}. Профіль за чотирма стилями, сильні сторони й ризики.`, content, unsubUrl, siteUrl }),
     text,
   };
 }
@@ -130,39 +130,39 @@ export function emailManage({ r, name, resultUrl, siteUrl, unsubUrl, nextLabel }
   const P = STYLES[r.primary];
   const Q = r.second ? STYLES[r.second] : null;
   const intro = r.flat
-    ? `Как и обещали, разбираем стиль управления. Профиль у вас ровный, поэтому берём стиль с самым высоким баллом: <b style="color:${INK};">${esc(P.name.toLowerCase())}</b> (${r.primary}, ${fmt(r.scores[r.primary])}).`
-    : `Как и обещали, разбираем, как ваш стиль проявляется в управлении. Ведущий стиль: <b style="color:${INK};">${esc(P.name.toLowerCase())}</b> (${r.primary}, ${fmt(r.scores[r.primary])}).`;
+    ? `Як і обіцяли, розбираємо стиль керівництва. Профіль у вас рівний, тому беремо стиль з найвищим балом: <b style="color:${INK};">${esc(P.name.toLowerCase())}</b> (${r.primary}, ${fmt(r.scores[r.primary])}).`
+    : `Як і обіцяли, розбираємо, як ваш стиль проявляється в керівництві. Провідний стиль: <b style="color:${INK};">${esc(P.name.toLowerCase())}</b> (${r.primary}, ${fmt(r.scores[r.primary])}).`;
   const content = `
     ${p(hello(name))}
     ${p(intro)}
-    ${h2('Как вы руководите')}
+    ${h2('Як ви керуєте')}
     ${list(P.manager.map(esc), '&#8250;', INK, MIST)}
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:8px 0 4px;"><tr>
-      <td valign="top" width="50%" style="padding-right:6px;">${box(`${small('Что заряжает')}${esc(cap(P.motivators))}.`)}</td>
-      <td valign="top" width="50%" style="padding-left:6px;">${box(`${small('Что выбивает')}${esc(cap(P.drains))}.`)}</td>
+      <td valign="top" width="50%" style="padding-right:6px;">${box(`${small('Що заряджає')}${esc(cap(P.motivators))}.`)}</td>
+      <td valign="top" width="50%" style="padding-left:6px;">${box(`${small('Що виснажує')}${esc(cap(P.drains))}.`)}</td>
     </tr></table>
-    ${box(`${small('Под давлением')}${esc(P.stress)}`)}
-    ${Q ? p(`Второй выраженный стиль, ${esc(Q.name.toLowerCase())} (${r.second}, ${fmt(r.scores[r.second])}), добавляет к этому ${esc(Q.strengths[0].toLowerCase())} и ${esc(Q.strengths[1].toLowerCase())}.`) : ''}
+    ${box(`${small('Під тиском')}${esc(P.stress)}`)}
+    ${Q ? p(`Другий виражений стиль, ${esc(Q.name.toLowerCase())} (${r.second}, ${fmt(r.scores[r.second])}), додає до цього ${esc(Q.strengths[0].toLowerCase())} і ${esc(Q.strengths[1].toLowerCase())}.`) : ''}
     ${hr()}
-    ${h2('Что развивать')}
+    ${h2('Що розвивати')}
     ${list(P.growth.map(esc), '&#8593;', STYLES.C.ink, STYLES.C.soft)}
-    ${box(`<div style="font-size:13px;color:${STYLES.S.ink};font-weight:700;margin-bottom:6px;">Практика на неделю</div>${esc(P.practice)}`, STYLES.S.soft)}
-    ${button(resultUrl, 'Посмотреть свой профиль')}
-    ${p(`${cap(nextLabel)} пришлём последнее письмо серии: как узнать людей других стилей и как ставить им задачи.`, `font-size:14px;color:${MUTED};margin-top:18px;`)}`;
+    ${box(`<div style="font-size:13px;color:${STYLES.S.ink};font-weight:700;margin-bottom:6px;">Практика на тиждень</div>${esc(P.practice)}`, STYLES.S.soft)}
+    ${button(resultUrl, 'Переглянути свій профіль')}
+    ${p(`${cap(nextLabel)} надішлемо останній лист серії: як розпізнати людей інших стилів і як ставити їм завдання.`, `font-size:14px;color:${MUTED};margin-top:18px;`)}`;
   const text = [
     hello(name), '',
     intro.replace(/<[^>]+>/g, ''), '',
-    'КАК ВЫ РУКОВОДИТЕ', ...P.manager.map((s) => `> ${s}`), '',
-    `Что заряжает: ${cap(P.motivators)}.`, `Что выбивает: ${cap(P.drains)}.`, `Под давлением: ${P.stress}`, '',
-    ...(Q ? [`Второй выраженный стиль, ${Q.name.toLowerCase()}, добавляет ${Q.strengths[0].toLowerCase()} и ${Q.strengths[1].toLowerCase()}.`, ''] : []),
-    'ЧТО РАЗВИВАТЬ', ...P.growth.map((s) => `* ${s}`), '',
-    `ПРАКТИКА НА НЕДЕЛЮ: ${P.practice}`, '',
-    `Ваш профиль: ${resultUrl}`, '',
-    `Отписаться: ${unsubUrl}`,
+    'ЯК ВИ КЕРУЄТЕ', ...P.manager.map((s) => `> ${s}`), '',
+    `Що заряджає: ${cap(P.motivators)}.`, `Що виснажує: ${cap(P.drains)}.`, `Під тиском: ${P.stress}`, '',
+    ...(Q ? [`Другий виражений стиль, ${Q.name.toLowerCase()}, додає ${Q.strengths[0].toLowerCase()} і ${Q.strengths[1].toLowerCase()}.`, ''] : []),
+    'ЩО РОЗВИВАТИ', ...P.growth.map((s) => `* ${s}`), '',
+    `ПРАКТИКА НА ТИЖДЕНЬ: ${P.practice}`, '',
+    `Ваш профіль: ${resultUrl}`, '',
+    `Відписатися: ${unsubUrl}`,
   ].join('\n');
   return {
-    subject: `Ваш стиль управления: ${P.name.toLowerCase()}`,
-    html: layout({ preheader: 'Как вы ставите задачи и даёте обратную связь, что происходит под давлением и практика на неделю.', content, unsubUrl, siteUrl }),
+    subject: `Ваш стиль керівництва: ${P.name.toLowerCase()}`,
+    html: layout({ preheader: 'Як ви ставите завдання й даєте зворотний зв’язок, що відбувається під тиском, і практика на тиждень.', content, unsubUrl, siteUrl }),
     text,
   };
 }
@@ -178,35 +178,35 @@ export function emailOthers({ r, name, resultUrl, siteUrl, unsubUrl }) {
     return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 14px;"><tr>
       <td style="width:4px;background:${st.color};border-radius:4px;font-size:1px;">&nbsp;</td>
       <td style="padding:2px 0 4px 16px;">
-        <div style="font-size:17px;font-weight:700;color:${INK};margin-bottom:4px;"><span style="color:${st.color};">${k}</span>&nbsp; ${esc(st.name)}${mine ? ` <span style="font-size:13px;font-weight:600;color:${MUTED};">ваш ведущий стиль</span>` : ''}</div>
-        <div style="font-size:15px;color:${INK2};margin-bottom:8px;"><b style="color:${INK};">Как узнать:</b> ${esc(st.recognize)}</div>
-        <div style="font-size:15px;color:${INK2};"><b style="color:${INK};">Как работать:</b> ${esc(st.workWith.slice(0, 3).map((s) => s.charAt(0).toLowerCase() + s.slice(1)).join('; '))}.</div>
+        <div style="font-size:17px;font-weight:700;color:${INK};margin-bottom:4px;"><span style="color:${st.color};">${k}</span>&nbsp; ${esc(st.name)}${mine ? ` <span style="font-size:13px;font-weight:600;color:${MUTED};">ваш провідний стиль</span>` : ''}</div>
+        <div style="font-size:15px;color:${INK2};margin-bottom:8px;"><b style="color:${INK};">Як розпізнати:</b> ${esc(st.recognize)}</div>
+        <div style="font-size:15px;color:${INK2};"><b style="color:${INK};">Як працювати:</b> ${esc(st.workWith.slice(0, 3).map((s) => s.charAt(0).toLowerCase() + s.slice(1)).join('; '))}.</div>
       </td></tr></table>`;
   };
   const content = `
     ${p(hello(name))}
-    ${p('Последнее письмо серии. В любой команде встречаются все четыре стиля, и большая часть недопонимания между людьми возникает не из-за характера, а из-за разного темпа и фокуса. Вот как узнать каждый стиль и найти к нему подход.')}
-    ${h2('Четыре стиля в команде')}
+    ${p('Останній лист серії. У будь-якій команді трапляються всі чотири стилі, і більшість непорозумінь між людьми виникає не через характер, а через різний темп і фокус. Ось як розпізнати кожен стиль і знайти до нього підхід.')}
+    ${h2('Чотири стилі в команді')}
     ${order.map(styleBlock).join('')}
     ${hr()}
-    ${h2(`С кем вам сложнее всего: стиль ${oppKey}`)}
-    ${p(`Противоположный вашему стиль: ${esc(STYLES[oppKey].name.toLowerCase())}. У вас разный темп и разный фокус, поэтому вы легче всего раздражаете друг друга.`)}
+    ${h2(`З ким вам найважче: стиль ${oppKey}`)}
+    ${p(`Протилежний до вашого стиль: ${esc(STYLES[oppKey].name.toLowerCase())}. У вас різний темп і різний фокус, тому ви найлегше дратуєте одне одного.`)}
     ${box(esc(P.opposite), STYLES[oppKey].soft)}
     ${hr()}
-    ${p(`<b style="color:${INK};">Идея для команды:</b> предложите пройти тест коллегам и сравните профили. Так проще договориться, кому что поручать и как давать обратную связь, чтобы её слышали.`, 'margin-top:20px;')}
-    ${button(siteUrl, 'Отправить тест команде')}
-    ${p(`На этом серия заканчивается. Ваш профиль всегда доступен <a href="${esc(resultUrl)}" style="color:${INK2};">по ссылке</a>.`, `font-size:14px;color:${MUTED};margin-top:18px;`)}`;
+    ${p(`<b style="color:${INK};">Ідея для команди:</b> запропонуйте колегам пройти тест і порівняйте профілі. Так легше домовитися, кому що доручати і як давати зворотний зв’язок, щоб його чули.`, 'margin-top:20px;')}
+    ${button(siteUrl, 'Надіслати тест команді')}
+    ${p(`На цьому серія завершується. Ваш профіль завжди доступний <a href="${esc(resultUrl)}" style="color:${INK2};">за посиланням</a>.`, `font-size:14px;color:${MUTED};margin-top:18px;`)}`;
   const text = [
     hello(name), '',
-    'Последнее письмо серии: как узнать каждый стиль и найти к нему подход.', '',
-    ...order.flatMap((k) => [`${k} ${STYLES[k].name}${k === r.primary ? ' (ваш ведущий стиль)' : ''}`, `Как узнать: ${STYLES[k].recognize}`, `Как работать: ${STYLES[k].workWith.slice(0, 3).join('; ')}.`, '']),
-    `С КЕМ ВАМ СЛОЖНЕЕ ВСЕГО: стиль ${oppKey}, ${STYLES[oppKey].name.toLowerCase()}`, P.opposite, '',
-    `Пройти тест: ${siteUrl}`, `Ваш профиль: ${resultUrl}`, '',
-    `Отписаться: ${unsubUrl}`,
+    'Останній лист серії: як розпізнати кожен стиль і знайти до нього підхід.', '',
+    ...order.flatMap((k) => [`${k} ${STYLES[k].name}${k === r.primary ? ' (ваш провідний стиль)' : ''}`, `Як розпізнати: ${STYLES[k].recognize}`, `Як працювати: ${STYLES[k].workWith.slice(0, 3).join('; ')}.`, '']),
+    `З КИМ ВАМ НАЙВАЖЧЕ: стиль ${oppKey}, ${STYLES[oppKey].name.toLowerCase()}`, P.opposite, '',
+    `Пройти тест: ${siteUrl}`, `Ваш профіль: ${resultUrl}`, '',
+    `Відписатися: ${unsubUrl}`,
   ].join('\n');
   return {
-    subject: 'Как работать с людьми других стилей',
-    html: layout({ preheader: `Как узнать каждый стиль в команде и почему вам сложнее всего со стилем ${oppKey}.`, content, unsubUrl, siteUrl }),
+    subject: 'Як працювати з людьми інших стилів',
+    html: layout({ preheader: `Як розпізнати кожен стиль у команді і чому вам найважче зі стилем ${oppKey}.`, content, unsubUrl, siteUrl }),
     text,
   };
 }

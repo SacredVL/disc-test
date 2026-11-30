@@ -39,7 +39,7 @@ export default async function handler(req, res) {
   if (cfg.allowedOrigin && req.headers.origin && req.headers.origin !== cfg.allowedOrigin) {
     return res.status(403).json({ ok: false, error: 'Forbidden' });
   }
-  if (!cfg.apiKey) return res.status(500).json({ ok: false, error: 'Сервер не настроен: нет RESEND_API_KEY.' });
+  if (!cfg.apiKey) return res.status(500).json({ ok: false, error: 'Сервер не налаштовано: немає RESEND_API_KEY.' });
 
   let body = req.body;
   if (typeof body === 'string') { try { body = JSON.parse(body); } catch { body = {}; } }
@@ -50,17 +50,17 @@ export default async function handler(req, res) {
 
   const email = String(body.email || '').trim().toLowerCase();
   const name = String(body.name || '').trim().replace(/[\r\n<>]/g, '').slice(0, 60);
-  if (!EMAIL_RE.test(email) || email.length > 254) return res.status(400).json({ ok: false, error: 'Проверьте адрес почты: похоже, в нём опечатка.' });
-  if (body.consent !== true) return res.status(400).json({ ok: false, error: 'Отметьте согласие, чтобы мы могли отправить письма.' });
+  if (!EMAIL_RE.test(email) || email.length > 254) return res.status(400).json({ ok: false, error: 'Перевірте адресу пошти: схоже, в ній помилка.' });
+  if (body.consent !== true) return res.status(400).json({ ok: false, error: 'Позначте згоду, щоб ми могли надіслати листи.' });
   const scores = decodeResult(String(body.code || ''));
-  if (!scores) return res.status(400).json({ ok: false, error: 'Результат теста не распознан. Пройдите тест ещё раз.' });
+  if (!scores) return res.status(400).json({ ok: false, error: 'Результат тесту не розпізнано. Пройдіть тест ще раз.' });
 
   const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'ip?';
   if (limited('ip:' + ip, 5, 10 * 60e3)) {
-    return res.status(429).json({ ok: false, error: 'Слишком много запросов. Попробуйте через несколько минут.' });
+    return res.status(429).json({ ok: false, error: 'Забагато запитів. Спробуйте за кілька хвилин.' });
   }
   if (limited('e:' + email, 1, 60e3)) {
-    return res.status(429).json({ ok: false, error: 'Письмо уже отправлено. Если его нет, попробуйте через минуту.' });
+    return res.status(429).json({ ok: false, error: 'Лист уже надіслано. Якщо його немає, спробуйте за хвилину.' });
   }
 
   const resend = createResend(cfg.apiKey);
@@ -117,8 +117,8 @@ export default async function handler(req, res) {
     await Promise.allSettled(scheduled.map((id) => resend.cancelEmail(id)));
     hits.delete('e:' + email);
     const hint = e.status === 403 || e.status === 422
-      ? 'Письмо не отправилось: проверьте домен отправителя в Resend.'
-      : 'Письмо не отправилось. Попробуйте ещё раз через минуту.';
+      ? 'Лист не надіслався: перевірте домен відправника в Resend.'
+      : 'Лист не надіслався. Спробуйте ще раз за хвилину.';
     return res.status(502).json({ ok: false, error: hint });
   }
 
