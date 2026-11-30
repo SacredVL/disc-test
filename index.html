@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тест DISC онлайн: какой у вас стиль управления</title>
+<meta name="description" content="Бесплатный тест DISC: 24 блока, 5-7 минут. Узнайте свой поведенческий стиль и стиль управления, а подробный разбор получите на почту.">
+<meta property="og:title" content="Тест DISC: какой у вас стиль управления">
+<meta property="og:description" content="24 блока, 5-7 минут. Профиль по четырём стилям, сильные стороны, риски и разбор на почту.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 16V2A14 14 0 0 0 2 16Z' fill='%23C8452D'/%3E%3Cpath d='M16 16V2a14 14 0 0 1 14 14Z' fill='%23E0A21B'/%3E%3Cpath d='M16 16h14a14 14 0 0 1-14 14Z' fill='%233E8E63'/%3E%3Cpath d='M16 16v14A14 14 0 0 1 2 16Z' fill='%232F64A8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300..800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: light;
+    --paper: #FFFFFF;
+    --mist: #EEF1F4;
+    --mist-2: #E2E7ED;
+    --ink: #1A2130;
+    --ink-2: #465062;
+    --muted: #6B7484;
+    --rule: #D8DEE6;
+    --focus: #2F64A8;
+    --d: #C8452D; --d-ink: #AD3A24; --d-soft: #F7E2DC;
+    --i: #E0A21B; --i-ink: #8A5E05; --i-soft: #FAEFD3;
+    --s: #3E8E63; --s-ink: #2C724D; --s-soft: #DCEFE3;
+    --c: #2F64A8; --c-ink: #285792; --c-soft: #DDE7F4;
+    --err: #B3261E;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  html, body { margin: 0; }
+  body {
+    font-family: 'Geologica', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    font-weight: 350;
+    font-size: 17px;
+    line-height: 1.55;
+    color: var(--ink);
+    background: var(--paper);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 { margin: 0; font-weight: 650; letter-spacing: -0.022em; line-height: 1.12; }
+  p { margin: 0; }
+  a { color: inherit; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  b, strong { font-weight: 600; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 6px; }
+  [hidden] { display: none !important; }
+  .wrap { max-width: 1140px; margin: 0 auto; padding: 0 28px; }
+  .num { font-variant-numeric: tabular-nums; }
+
+  /* ---------- кнопки ---------- */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    height: 56px; padding: 0 30px; border-radius: 14px; border: 0;
+    background: var(--ink); color: #fff; font-weight: 550; font-size: 17px; text-decoration: none;
+    transition: background .15s ease, transform .1s ease;
+  }
+  .btn:hover { background: #2C3548; }
+  .btn:active { transform: translateY(1px); }
+  .btn[disabled] { opacity: .45; cursor: default; transform: none; }
+  .btn.small { height: 44px; padding: 0 20px; font-size: 15px; border-radius: 12px; }
+  .btn.line { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--rule); }
+  .btn.line:hover { background: var(--mist); }
+  .text-btn { background: none; border: 0; padding: 8px 4px; color: var(--muted); font-size: 15px; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+  .text-btn:hover { color: var(--ink); }
+
+  /* ---------- шапка ---------- */
+  .top { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.92); backdrop-filter: saturate(1.4) blur(10px); -webkit-backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid transparent; transition: border-color .2s; }
+  .top.scrolled { border-bottom-color: var(--rule); }
+  .top .wrap { height: 68px; display: flex; align-items: center; gap: 28px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 650; font-size: 17px; text-decoration: none; letter-spacing: -0.01em; }
+  .brand svg { display: block; }
+  .nav { display: flex; gap: 26px; margin-left: auto; font-size: 15px; }
+  .nav a { text-decoration: none; color: var(--ink-2); }
+  .nav a:hover { color: var(--ink); }
+
+  /* ---------- первый экран ---------- */
+  .hero { padding: 56px 0 72px; }
+  .hero .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+  .hero h1 { font-size: clamp(42px, 5.6vw, 72px); font-weight: 700; letter-spacing: -0.035em; line-height: 1.02; max-width: 9.5em; }
+  .hero .lead { font-size: 20px; line-height: 1.5; color: var(--ink-2); margin: 24px 0 34px; max-width: 30em; }
+  .hero .cta { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+  .hero .note { font-size: 15px; color: var(--muted); max-width: 19em; line-height: 1.4; }
+  .resume { margin-top: 22px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 15px; color: var(--ink-2); }
+  .resume .bar { width: 120px; height: 6px; background: var(--mist-2); border-radius: 6px; overflow: hidden; }
+  .resume .bar i { display: block; height: 100%; background: var(--ink); border-radius: 6px; }
+  .compass { width: 100%; max-width: 520px; justify-self: end; display: block; }
+  .compass svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .q-slice { transform-box: view-box; transform-origin: 210px 210px; }
+  .compass.play .q-slice { animation: qin .7s cubic-bezier(.2,.8,.2,1) both; }
+  .compass.play .q-slice:nth-of-type(2) { animation-delay: .08s; }
+  .compass.play .q-slice:nth-of-type(3) { animation-delay: .16s; }
+  .compass.play .q-slice:nth-of-type(4) { animation-delay: .24s; }
+  @keyframes qin { from { opacity: 0; transform: scale(.82); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .compass.play .q-slice { animation: none; } }
+
+  /* ---------- секции ---------- */
+  section.block { padding: 88px 0; border-top: 1px solid var(--rule); }
+  .sec-head { max-width: 640px; margin-bottom: 44px; }
+  .sec-head h2 { font-size: clamp(30px, 3.4vw, 44px); }
+  .sec-head p { margin-top: 16px; color: var(--ink-2); font-size: 18px; }
+
+  .about { display: grid; grid-template-columns: 1.15fr 1fr; gap: 64px; }
+  .about .text p { color: var(--ink-2); font-size: 18px; max-width: 34em; }
+  .about .text p + p { margin-top: 16px; }
+  .gets { background: var(--mist); border-radius: 24px; padding: 34px 34px 30px; align-self: start; }
+  .gets h3 { font-size: 22px; margin-bottom: 18px; }
+  .ticks { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .ticks li { display: grid; grid-template-columns: 22px 1fr; gap: 12px; color: var(--ink-2); }
+  .ticks svg { margin-top: 4px; }
+
+  .styles { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-radius: 28px; overflow: hidden; }
+  .st { padding: 34px 34px 36px; position: relative; }
+  .st .head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 14px; }
+  .st .letter { font-size: 76px; font-weight: 750; line-height: .8; letter-spacing: -0.04em; }
+  .st h3 { font-size: 26px; }
+  .st .axis { font-size: 14px; color: var(--ink-2); margin-top: 6px; opacity: .85; }
+  .st p { color: var(--ink-2); max-width: 30em; }
+  .st ul { margin: 16px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+  .st li { font-size: 14px; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.7); }
+
+  .read { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+  .read .text p { color: var(--ink-2); font-size: 18px; max-width: 32em; }
+  .read .text p + p { margin-top: 16px; }
+  .sample { border: 1.5px solid var(--rule); border-radius: 24px; padding: 30px 30px 26px; }
+  .sample .cap { font-size: 14px; color: var(--muted); margin-bottom: 18px; }
+  .strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .strip div { border-radius: 14px; padding: 14px 14px 12px; }
+  .strip b { display: block; font-size: 15px; font-weight: 600; }
+  .strip span { display: block; font-size: 34px; font-weight: 650; letter-spacing: -0.03em; line-height: 1.1; margin-top: 4px; }
+  .sample .foot { margin-top: 18px; font-size: 15px; color: var(--ink-2); }
+
+  .series { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; position: relative; }
+  .series li { padding: 0 32px 0 0; position: relative; }
+  .series .when { display: flex; align-items: center; gap: 12px; font-size: 15px; color: var(--muted); margin-bottom: 18px; }
+  .series .when i { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-weight: 650; font-size: 15px; background: var(--ink); color: #fff; flex: none; }
+  .series .when::after { content: ''; flex: 1; height: 1.5px; background: var(--rule); }
+  .series li:last-child .when::after { display: none; }
+  .series h3 { font-size: 21px; margin-bottom: 10px; }
+  .series p { color: var(--ink-2); font-size: 16px; }
+
+  .limits { display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px; }
+  .limits p { color: var(--ink-2); font-size: 18px; }
+  .faq { border-top: 1px solid var(--rule); }
+  .faq details { border-bottom: 1px solid var(--rule); }
+  .faq summary { list-style: none; cursor: pointer; padding: 22px 44px 22px 0; font-size: 19px; font-weight: 550; position: relative; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: ''; position: absolute; right: 6px; top: 50%; width: 12px; height: 12px; margin-top: -9px; border-right: 2px solid var(--ink-2); border-bottom: 2px solid var(--ink-2); transform: rotate(45deg); transition: transform .2s ease; }
+  .faq details[open] summary::after { transform: rotate(-135deg); margin-top: -3px; }
+  .faq details p { padding: 0 44px 24px 0; color: var(--ink-2); max-width: 44em; }
+
+  .final { padding: 96px 0 104px; border-top: 1px solid var(--rule); }
+  .final .wrap { display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
+  .final h2 { font-size: clamp(32px, 4vw, 52px); max-width: 12em; letter-spacing: -0.03em; }
+  footer { border-top: 1px solid var(--rule); padding: 28px 0 36px; font-size: 14px; color: var(--muted); }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  /* ---------- экраны теста ---------- */
+  #app { min-height: calc(100vh - 68px); min-height: calc(100dvh - 68px); }
+  .top .count { margin-left: auto; font-size: 15px; color: var(--muted); }
+  .ticks-bar { display: grid; grid-template-columns: repeat(24, 1fr); gap: 4px; max-width: 640px; margin: 0 auto; padding: 0 24px; }
+  .ticks-bar i { height: 5px; border-radius: 3px; background: var(--mist-2); transition: background .2s ease; }
+  .ticks-bar i.on { background: var(--ink); }
+  .ticks-bar i.cur { background: #8A93A3; }
+
+  .screen { padding: 40px 24px 72px; }
+  .screen.anim { animation: in .3s ease both; }
+  @keyframes in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .screen.anim { animation: none; } .ticks-bar i { transition: none; } }
+
+  .q { max-width: 640px; margin: 0 auto; }
+  .q .ask { font-size: clamp(28px, 3.6vw, 38px); font-weight: 650; letter-spacing: -0.03em; margin: 28px 0 10px; }
+  .q .sub { color: var(--muted); font-size: 16px; min-height: 1.6em; }
+  .opts { display: grid; gap: 10px; margin-top: 26px; }
+  .opt {
+    position: relative; width: 100%; min-height: 66px; padding: 14px 18px 14px 62px; text-align: left;
+    background: var(--paper); border: 0; border-radius: 16px; box-shadow: inset 0 0 0 1.5px var(--rule);
+    font-size: 18px; font-weight: 400; line-height: 1.35;
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    transition: box-shadow .12s ease, background .12s ease, color .12s ease;
+  }
+  .opt:hover { box-shadow: inset 0 0 0 1.5px #A9B2BF; }
+  .opt .key { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); width: 30px; height: 30px; border-radius: 9px; background: var(--mist); color: var(--muted); display: grid; place-items: center; font-size: 14px; font-weight: 550; }
+  .opt .tag { font-size: 13px; font-weight: 550; white-space: nowrap; padding: 5px 10px; border-radius: 999px; flex: none; }
+  .opt.most { background: var(--ink); color: #fff; box-shadow: none; }
+  .opt.most .key { background: rgba(255,255,255,.14); color: #fff; }
+  .opt.most .tag { background: #fff; color: var(--ink); }
+  .opt.least { background: var(--mist); color: var(--muted); box-shadow: inset 0 0 0 1.5px var(--mist-2); }
+  .opt.least .txt { text-decoration: line-through; text-decoration-thickness: 1.5px; text-decoration-color: #A9B2BF; }
+  .opt.least .tag { background: var(--paper); color: var(--ink-2); }
+  .q-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 26px; gap: 12px; }
+  .kbd { font-size: 14px; color: var(--muted); }
+  @media (hover: none), (max-width: 720px) { .kbd { visibility: hidden; } }
+
+  .intro { max-width: 640px; margin: 0 auto; padding-top: 20px; }
+  .intro h2 { font-size: clamp(32px, 4vw, 44px); letter-spacing: -0.03em; margin-bottom: 18px; }
+  .intro p { color: var(--ink-2); font-size: 18px; }
+  .demo { margin: 28px 0 32px; display: grid; gap: 8px; }
+  .demo .opt { cursor: default; min-height: 56px; font-size: 16px; }
+  .demo .opt:hover { box-shadow: inset 0 0 0 1.5px var(--rule); }
+  .demo .opt.most:hover, .demo .opt.least:hover { box-shadow: none; }
+  .intro .steps { list-style: none; padding: 0; margin: 0 0 30px; display: grid; gap: 10px; color: var(--ink-2); }
+
+  /* ---------- почти готово ---------- */
+  .gate { max-width: 980px; margin: 0 auto; display: grid; grid-template-columns: 1.2fr 1fr; gap: 56px; align-items: start; padding-top: 20px; }
+  .gate h2 { font-size: clamp(36px, 4.6vw, 56px); letter-spacing: -0.035em; margin-bottom: 16px; }
+  .gate .lead { color: var(--ink-2); font-size: 18px; margin-bottom: 28px; max-width: 30em; }
+  .form { display: grid; gap: 12px; }
+  .field { height: 58px; border-radius: 14px; border: 0; box-shadow: inset 0 0 0 1.5px var(--rule); background: var(--paper); padding: 0 18px; font: inherit; font-size: 17px; width: 100%; color: var(--ink); }
+  .field::placeholder { color: #8C95A4; }
+  .field:focus { outline: none; box-shadow: inset 0 0 0 2px var(--focus); }
+  .consent { display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: start; font-size: 14px; color: var(--ink-2); line-height: 1.45; margin: 4px 0 6px; cursor: pointer; }
+  .consent input { width: 20px; height: 20px; margin: 0; accent-color: var(--ink); }
+  .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  .msg { font-size: 15px; min-height: 1.5em; }
+  .msg.err { color: var(--err); }
+  .msg.ok { color: var(--s-ink); }
+  .gate-side { background: var(--mist); border-radius: 24px; padding: 30px; }
+  .gate-side h3 { font-size: 20px; margin-bottom: 18px; }
+  .mini-series { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
+  .mini-series li { display: grid; grid-template-columns: 34px 1fr; gap: 14px; }
+  .mini-series i { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-weight: 650; font-size: 14px; background: var(--paper); color: var(--ink); }
+  .mini-series b { display: block; font-size: 16px; }
+  .mini-series span { font-size: 15px; color: var(--ink-2); }
+
+  /* ---------- результат ---------- */
+  .res { max-width: 1060px; margin: 0 auto; }
+  .res-hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: 48px; align-items: center; padding: 8px 0 48px; }
+  .res-hero .label { font-size: 16px; color: var(--muted); margin-bottom: 14px; }
+  .letters { font-size: clamp(96px, 13vw, 168px); font-weight: 750; letter-spacing: -0.06em; line-height: .82; display: flex; gap: .02em; }
+  .res-hero h1 { font-size: clamp(32px, 4vw, 46px); letter-spacing: -0.03em; margin: 22px 0 8px; }
+  .res-hero .tagline { font-size: 18px; color: var(--ink-2); margin-bottom: 20px; }
+  .res-hero .desc { color: var(--ink-2); font-size: 18px; max-width: 32em; }
+  .scoreline { display: flex; gap: 22px; flex-wrap: wrap; margin-top: 26px; font-size: 18px; }
+  .scoreline span b { font-weight: 700; margin-right: 6px; }
+
+  .r-sec { border-top: 1px solid var(--rule); padding: 44px 0; }
+  .r-sec > h2 { font-size: clamp(26px, 3vw, 34px); margin-bottom: 8px; }
+  .r-sec > .sub { color: var(--ink-2); margin-bottom: 28px; max-width: 40em; }
+
+  .prof { display: grid; gap: 0; }
+  .prow { display: grid; grid-template-columns: 220px 1fr 64px; gap: 24px; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--mist-2); }
+  .prow:last-child { border-bottom: 0; }
+  .prow .nm { display: flex; align-items: center; gap: 12px; }
+  .prow .nm .l { font-size: 30px; font-weight: 750; letter-spacing: -0.03em; width: 30px; }
+  .prow .nm b { display: block; font-size: 16px; font-weight: 600; line-height: 1.2; }
+  .prow .nm small { display: block; font-size: 14px; color: var(--muted); }
+  .dv { position: relative; height: 14px; background: var(--mist); border-radius: 8px; }
+  .dv::before { content: ''; position: absolute; left: 50%; top: -5px; bottom: -5px; width: 1.5px; background: #A9B2BF; }
+  .dv i { position: absolute; top: 0; bottom: 0; border-radius: 8px; transition: width .8s cubic-bezier(.2,.7,.2,1), left .8s cubic-bezier(.2,.7,.2,1); }
+  @media (prefers-reduced-motion: reduce) { .dv i { transition: none; } }
+  .prow .val { text-align: right; font-size: 22px; font-weight: 650; letter-spacing: -0.02em; }
+  .prow .short { grid-column: 2 / 4; font-size: 15px; color: var(--ink-2); margin-top: -6px; }
+  .scale-note { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin: 0 64px 0 244px; padding-top: 4px; }
+
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+  .cols h3 { font-size: 22px; margin-bottom: 16px; }
+  .list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .list li { display: grid; grid-template-columns: 26px 1fr; gap: 10px; color: var(--ink-2); }
+  .list .mk { width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; font-weight: 700; font-size: 15px; margin-top: 1px; }
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 32px; }
+  .facts div { background: var(--mist); border-radius: 18px; padding: 20px 22px; }
+  .facts b { display: block; font-size: 16px; margin-bottom: 6px; }
+  .facts p { font-size: 15px; color: var(--ink-2); }
+
+  .mailbox { background: var(--ink); color: #fff; border-radius: 28px; padding: 36px; display: grid; grid-template-columns: 1fr 1.1fr; gap: 40px; align-items: start; }
+  .mailbox h2 { font-size: 28px; margin-bottom: 12px; }
+  .mailbox p { color: #C3CAD6; }
+  .mailbox .field { background: #252D3E; color: #fff; box-shadow: inset 0 0 0 1.5px #3A4458; }
+  .mailbox .field::placeholder { color: #8E98AA; }
+  .mailbox .field:focus { box-shadow: inset 0 0 0 2px #8FB0E0; }
+  .mailbox .consent { color: #C3CAD6; }
+  .mailbox .consent input { accent-color: #fff; }
+  .mailbox .btn { background: #fff; color: var(--ink); }
+  .mailbox .btn:hover { background: #E7EBF0; }
+  .mailbox .msg.err { color: #FF9C94; }
+  .mailbox .msg.ok { color: #9BD8B5; }
+  .sent { display: flex; gap: 16px; align-items: flex-start; background: var(--s-soft); border-radius: 20px; padding: 22px 24px; margin-bottom: 8px; }
+  .sent svg { flex: none; }
+  .sent b { display: block; font-size: 17px; margin-bottom: 2px; }
+  .sent p { font-size: 15px; color: var(--ink-2); }
+
+  .res-actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .small-print { font-size: 14px; color: var(--muted); max-width: 52em; margin-top: 24px; }
+
+  /* ---------- адаптив ---------- */
+  @media (max-width: 960px) {
+    .hero .wrap, .about, .read, .limits, .res-hero, .gate, .mailbox { grid-template-columns: 1fr; gap: 36px; }
+    .compass { justify-self: center; max-width: 440px; }
+    .series { grid-template-columns: 1fr; gap: 28px; }
+    .series .when::after { display: none; }
+    .res-hero .compass { max-width: 380px; justify-self: start; }
+  }
+  @media (max-width: 720px) {
+    body { font-size: 16px; }
+    .wrap { padding: 0 20px; }
+    .nav { display: none; }
+    .top .wrap { height: 60px; }
+    .top .btn.small { margin-left: auto; }
+    #app { min-height: calc(100dvh - 60px); }
+    .hero { padding: 28px 0 56px; }
+    .hero .lead { font-size: 18px; margin: 18px 0 26px; }
+    .hero .btn { width: 100%; }
+    section.block { padding: 64px 0; }
+    .sec-head { margin-bottom: 32px; }
+    .sec-head p, .about .text p, .read .text p, .limits p { font-size: 17px; }
+    .styles { grid-template-columns: 1fr; border-radius: 22px; }
+    .st { padding: 26px 22px 28px; }
+    .st .letter { font-size: 60px; }
+    .gets, .sample, .gate-side { padding: 24px 22px; border-radius: 20px; }
+    .strip { grid-template-columns: repeat(2, 1fr); }
+    .faq summary { font-size: 17px; }
+    .final { padding: 64px 0 72px; }
+    .final .btn { width: 100%; }
+    .screen { padding: 22px 16px 56px; }
+    .ticks-bar { padding: 0 16px; gap: 3px; }
+    .q .ask { margin-top: 20px; }
+    .opt { font-size: 17px; min-height: 62px; padding: 12px 14px 12px 56px; }
+    .opt .key { left: 14px; width: 28px; height: 28px; }
+    .opt .tag { font-size: 12px; padding: 4px 8px; }
+    .q-foot .btn { flex: 1; }
+    .cols, .facts { grid-template-columns: 1fr; gap: 28px; }
+    .facts { gap: 10px; }
+    .prow { grid-template-columns: 1fr 52px; gap: 10px 16px; }
+    .prow .dv { grid-column: 1 / 3; grid-row: 2; }
+    .prow .short { grid-column: 1 / 3; margin-top: 0; }
+    .scale-note { margin: 0; }
+    .mailbox { padding: 26px 22px; border-radius: 22px; }
+    .res-hero { padding-bottom: 36px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="./" id="home-link">
+      <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 16V2A14 14 0 0 0 2 16Z" fill="#C8452D"/><path d="M16 16V2a14 14 0 0 1 14 14Z" fill="#E0A21B"/><path d="M16 16h14a14 14 0 0 1-14 14Z" fill="#3E8E63"/><path d="M16 16v14A14 14 0 0 1 2 16Z" fill="#2F64A8"/></svg>
+      <span class="brand-name">Тест DISC</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Разделы">
+      <a href="#about">О тесте</a>
+      <a href="#styles">Четыре стиля</a>
+      <a href="#mail">Разбор на почту</a>
+      <a href="#faq">Вопросы</a>
+    </nav>
+    <button class="btn small" type="button" data-start id="top-cta">Пройти тест</button>
+    <span class="count" id="count" hidden></span>
+  </div>
+</header>
+
+<div id="landing">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Какой у вас стиль управления?</h1>
+        <p class="lead">Тест DISC за 5-7 минут покажет, как вы принимаете решения, общаетесь и ведёте людей. Подробный разбор вашего стиля пришлём на почту.</p>
+        <div class="cta">
+          <button class="btn" type="button" data-start>Пройти тест</button>
+          <p class="note">Бесплатно. 24 блока по четыре фразы, правильных ответов нет.</p>
+        </div>
+        <div class="resume" id="resume" hidden></div>
+      </div>
+      <div class="compass play" id="hero-compass"></div>
+    </div>
+  </section>
+
+  <section class="block" id="about">
+    <div class="wrap about">
+      <div class="text">
+        <div class="sec-head" style="margin-bottom:24px"><h2>Что показывает DISC</h2></div>
+        <p>DISC описывает поведение по двум осям. Первая ось про темп: одни действуют быстро и напористо, другие спокойно и обдуманно. Вторая про фокус: одни в первую очередь видят задачу, другие людей. На пересечении получаются четыре стиля.</p>
+        <p>Модель предложил психолог Уильям Марстон в 1928 году. Сегодня её используют в обучении руководителей, при сборке команд и в работе с клиентами. Она простая и сразу применима: зная свой стиль и стиль собеседника, проще ставить задачи, давать обратную связь и договариваться.</p>
+      </div>
+      <div class="gets">
+        <h3>Что вы получите</h3>
+        <ul class="ticks">
+          <li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3.5 9.5l3.5 3.5 7.5-8" fill="none" stroke="#1A2130" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Профиль по четырём стилям в цифрах и на круге DISC</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3.5 9.5l3.5 3.5 7.5-8" fill="none" stroke="#1A2130" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ваш ведущий стиль или сочетание двух</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3.5 9.5l3.5 3.5 7.5-8" fill="none" stroke="#1A2130" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Сильные стороны, риски и то, как вы руководите</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3.5 9.5l3.5 3.5 7.5-8" fill="none" stroke="#1A2130" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Три письма с разбором и практикой на неделю</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="styles">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Четыре стиля</h2>
+        <p>Стили расположены так же, как на круге: сверху быстрый темп, снизу спокойный, слева фокус на задачах, справа на людях.</p>
+      </div>
+      <div class="styles" id="styles-grid"></div>
+    </div>
+  </section>
+
+  <section class="block" id="read">
+    <div class="wrap read">
+      <div class="text">
+        <div class="sec-head" style="margin-bottom:24px"><h2>Как читать результат</h2></div>
+        <p>В каждом блоке вы выбираете фразу, которая больше всего про вас, и фразу, которая меньше всего. Балл стиля: сколько раз его фраза была «больше всего про меня» минус сколько раз «меньше всего».</p>
+        <p>Чем выше число, тем сильнее стиль проявляется сейчас. Сумма всегда равна нулю, поэтому минус не означает «плохо»: это стиль, к которому вы прибегаете реже. У большинства людей выделяются один или два стиля, например DI или SC.</p>
+      </div>
+      <div class="sample" aria-label="Пример результата">
+        <p class="cap">Пример результата</p>
+        <div class="strip">
+          <div style="background:var(--d-soft)"><b style="color:var(--d-ink)">D</b><span class="num">+7</span></div>
+          <div style="background:var(--i-soft)"><b style="color:var(--i-ink)">I</b><span class="num">+5</span></div>
+          <div style="background:var(--s-soft)"><b style="color:var(--s-ink)">S</b><span class="num">&minus;6</span></div>
+          <div style="background:var(--c-soft)"><b style="color:var(--c-ink)">C</b><span class="num">&minus;6</span></div>
+        </div>
+        <p class="foot">Ведущие стили D и I: человек быстро двигается к цели и увлекает за собой людей. В деталях и рутине ему труднее.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="mail">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Разбор на почту</h2>
+        <p>После теста результат появится на экране, а на почту придут три коротких письма. Отписаться можно в любом из них.</p>
+      </div>
+      <ol class="series">
+        <li><div class="when"><i>1</i>Сразу после теста</div><h3>Ваш результат</h3><p>Профиль по четырём стилям, ведущий стиль, сильные стороны и риски.</p></li>
+        <li><div class="when"><i>2</i>Через 2 дня</div><h3>Ваш стиль управления</h3><p>Как вы ставите задачи и даёте обратную связь, что происходит в стрессе и одна практика на неделю.</p></li>
+        <li><div class="when"><i>3</i>Через 5 дней</div><h3>Люди других стилей</h3><p>Как узнать каждый стиль в команде, как ставить задачи и мотивировать, с кем вам сложнее всего.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap limits">
+      <div class="sec-head" style="margin:0"><h2>Чего DISC не измеряет</h2></div>
+      <p>DISC описывает поведение, а не способности. Он не измеряет интеллект, эмоциональный интеллект, опыт или навыки, и в нём нет «хороших» и «плохих» стилей. Результат зависит от роли, нагрузки и этапа жизни, поэтому со временем может меняться. Используйте его, чтобы лучше понимать себя и команду, а не как единственное основание для найма или оценки людей.</p>
+    </div>
+  </section>
+
+  <section class="block" id="faq">
+    <div class="wrap">
+      <div class="sec-head"><h2>Частые вопросы</h2></div>
+      <div class="faq">
+        <details><summary>Что выбирать, если подходят все четыре фразы?</summary><p>Выбирайте то, что ближе в обычной рабочей ситуации, а не в идеале. Первая реакция обычно точнее долгих раздумий. Если сомневаетесь между двумя, представьте, что скажут о вас коллеги.</p></details>
+        <details><summary>Сколько времени займёт тест?</summary><p>Обычно 5-7 минут. Прогресс сохраняется в браузере: можно закрыть вкладку и продолжить с того же блока.</p></details>
+        <details><summary>Почему у меня отрицательные числа?</summary><p>Баллы считаются как «больше всего» минус «меньше всего», а их сумма всегда равна нулю. Поэтому у кого-то из стилей обязательно будет минус. Это не недостаток, а стиль, который вы используете реже других.</p></details>
+        <details><summary>Можно пройти тест ещё раз?</summary><p>Да. Результат может немного отличаться, особенно если вы сменили роль или переживаете напряжённый период. Если профиль получился ровным, попробуйте пройти тест, представляя себя в одной конкретной рабочей ситуации.</p></details>
+        <details><summary>Насколько это точно?</summary><p>Это короткая версия для самодиагностики. Она хорошо показывает общие склонности, но не заменяет полноценную оценку со специалистом и не является психологическим диагнозом.</p></details>
+        <details><summary>Что будет с моей почтой?</summary><p>Пришлём результат и ещё два письма с разбором. Отписаться можно по ссылке в любом письме, после этого писем не будет. Почту не передаём третьим лицам.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap">
+      <h2>Узнайте свой стиль за 5 минут</h2>
+      <button class="btn" type="button" data-start>Пройти тест</button>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; <span id="year">2026</span> <span class="brand-name">Тест DISC</span></span>
+      <span>Тест основан на модели DISC. Результат носит ознакомительный характер.</span>
+    </div>
+  </footer>
+</div>
+
+<main id="app" hidden>
+  <div class="ticks-bar" id="ticks" aria-hidden="true"></div>
+  <div id="screen"></div>
+</main>
+
+<script type="module">
+import {
+  CONFIG, STYLE_ORDER, STYLES, ITEMS, N, OPPOSITE,
+  isValidAnswer, score, buildResult, decodeResult, fmt, intensity,
+} from './lib/content.js';
+
+// ---------- настройки ----------
+const SETTINGS = {
+  // true: почту просим до показа результата (шаг «Почти готово»). false: результат сразу, почта по желанию.
+  EMAIL_GATE: true,
+  API_URL: '/api/subscribe',
+  PREVIEW: !!window.__PREVIEW__,
+};
+
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const landing = $('#landing');
+const app = $('#app');
+const screenEl = $('#screen');
+const ticks = $('#ticks');
+const countEl = $('#count');
+const nav = $('#nav');
+const topCta = $('#top-cta');
+const topBar = $('#top');
+$$('.brand-name').forEach((el) => { el.textContent = CONFIG.brand; });
+$('#year').textContent = new Date().getFullYear();
+
+// history может быть недоступна в песочнице превью, поэтому через обёртку
+const hist = (method, state, url) => { try { history[method](state, '', url); } catch {} };
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+
+// ---------- хранилище ----------
+const KEY = 'disc:v1';
+const SUB_KEY = 'disc:sub';
+const store = {
+  get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+  del(k) { try { localStorage.removeItem(k); } catch {} },
+};
+const fresh = () => ({ answers: Array(N).fill(null), idx: 0, pick: null });
+let S = (() => {
+  const s = store.get(KEY);
+  if (s && Array.isArray(s.answers) && s.answers.length === N) {
+    s.answers = s.answers.map((a) => (isValidAnswer(a) ? a : null));
+    s.idx = Math.min(Math.max(0, s.idx | 0), N - 1);
+    s.pick = null;
+    return s;
+  }
+  return fresh();
+})();
+const save = () => store.set(KEY, { answers: S.answers, idx: S.idx });
+const done = () => S.answers.filter(Boolean).length;
+
+// ---------- круг DISC ----------
+const CX = 210, CY = 210, R = 158;
+const QUAD = {
+  D: { sx: -1, sy: -1 }, I: { sx: 1, sy: -1 }, S: { sx: 1, sy: 1 }, C: { sx: -1, sy: 1 },
+};
+function slice(k) {
+  const { sx, sy } = QUAD[k];
+  const g = 5; // зазор между четвертями
+  const ox = sx * g, oy = sy * g;
+  const x0 = CX + ox, y0 = CY + oy;
+  const ax = CX + sx * R + ox, ay = CY + oy;
+  const bx = CX + ox, by = CY + sy * R + oy;
+  const sweep = sx * sy > 0 ? 1 : 0;
+  return `M${x0} ${y0} L${ax} ${ay} A${R} ${R} 0 0 ${sweep} ${bx} ${by} Z`;
+}
+function compass({ point = null, active = null } = {}) {
+  // Без точки: крупные буквы внутри четвертей (первый экран).
+  // С точкой: буквы выносим за круг, чтобы внутри было видно только вашу позицию.
+  const parts = STYLE_ORDER.map((k) => {
+    const st = STYLES[k];
+    const { sx, sy } = QUAD[k];
+    const dim = active && !active.includes(k);
+    let label;
+    if (!point) {
+      // Буква внутри четверти, название снаружи в углу, чтобы длинные слова не упирались в дугу.
+      const lx = CX + sx * R * 0.47, ly = CY + sy * R * 0.47;
+      const nx = sx < 0 ? 2 : 418, ny = sy < 0 ? 44 : 388;
+      label = `<text x="${lx}" y="${ly + 30}" text-anchor="middle" font-size="92" font-weight="750" fill="${st.color}" letter-spacing="-3">${k}</text>
+      <text x="${nx}" y="${ny}" text-anchor="${sx < 0 ? 'start' : 'end'}" font-size="14" font-weight="550" fill="${st.ink}">${esc(st.name)}</text>`;
+    } else {
+      const lx = CX + sx * 140, ly = CY + sy * 142;
+      label = `<text x="${lx}" y="${ly + 18}" text-anchor="middle" font-size="54" font-weight="750" fill="${st.color}" letter-spacing="-1">${k}</text>`;
+    }
+    return `<g class="q-slice" style="${dim ? 'opacity:.4' : ''}"><path d="${slice(k)}" fill="${st.soft}"/>${label}</g>`;
+  }).join('');
+  const axes = `
+    <text x="${CX}" y="${point ? 20 : 26}" text-anchor="middle" font-size="15" fill="#6B7484">Быстрый темп</text>
+    <text x="${CX}" y="${point ? 412 : 406}" text-anchor="middle" font-size="15" fill="#6B7484">Спокойный темп</text>
+    <text x="22" y="${CY}" text-anchor="middle" font-size="15" fill="#6B7484" transform="rotate(-90 22 ${CY})">Фокус на задачах</text>
+    <text x="398" y="${CY}" text-anchor="middle" font-size="15" fill="#6B7484" transform="rotate(90 398 ${CY})">Фокус на людях</text>`;
+  let dot = '';
+  if (point) {
+    const px = CX + point.x * R, py = CY - point.y * R;
+    const right = point.x > 0.4;
+    dot = `<line x1="${CX}" y1="40" x2="${CX}" y2="380" stroke="#fff" stroke-width="1"/><line x1="40" y1="${CY}" x2="380" y2="${CY}" stroke="#fff" stroke-width="1"/>
+    <g>
+      <circle cx="${px}" cy="${py}" r="26" fill="#1A2130" opacity=".1"/>
+      <circle cx="${px}" cy="${py}" r="10" fill="#1A2130" stroke="#fff" stroke-width="3"/>
+      <g transform="translate(${right ? px - 22 : px + 22} ${py})">
+        <rect x="${right ? -46 : 0}" y="-15" width="46" height="30" rx="9" fill="#1A2130"/>
+        <text x="${right ? -23 : 23}" y="5.5" text-anchor="middle" font-size="15" font-weight="600" fill="#fff">Вы</text>
+      </g>
+    </g>`;
+  }
+  return `<svg viewBox="0 0 420 420" role="img" aria-label="${point ? 'Ваше место на круге DISC' : 'Круг DISC: четыре стиля по осям темпа и фокуса'}" font-family="Geologica, system-ui, sans-serif">${parts}${axes}${dot}</svg>`;
+}
+
+// ---------- лендинг ----------
+$('#hero-compass').innerHTML = compass();
+$('#styles-grid').innerHTML = ['D', 'I', 'C', 'S'].map((k) => {
+  const st = STYLES[k];
+  return `<article class="st" style="background:${st.soft}">
+    <div class="head"><span class="letter" style="color:${st.color}">${k}</span><div><h3>${esc(st.name)}</h3><div class="axis">${esc(st.axis)}</div></div></div>
+    <p>${esc(st.desc)}</p>
+    <ul>${st.strengths.slice(0, 3).map((s) => `<li>${esc(s)}</li>`).join('')}</ul>
+  </article>`;
+}).join('');
+
+function renderResume() {
+  const box = $('#resume');
+  const n = done();
+  if (n > 0 && n < N) {
+    box.hidden = false;
+    box.innerHTML = `<span class="bar"><i style="width:${Math.round((n / N) * 100)}%"></i></span>
+      <span>Пройдено ${n} из ${N}.</span>
+      <button class="text-btn" type="button" id="resume-btn">Продолжить</button>
+      <button class="text-btn" type="button" id="reset-btn">Начать заново</button>`;
+    $('#resume-btn').onclick = () => startTest(false);
+    $('#reset-btn').onclick = () => { S = fresh(); save(); startTest(true); };
+    $$('[data-start]').forEach((b) => { b.textContent = 'Продолжить тест'; });
+  } else {
+    box.hidden = true;
+    $$('[data-start]').forEach((b) => { b.textContent = 'Пройти тест'; });
+  }
+}
+renderResume();
+
+window.addEventListener('scroll', () => { topBar.classList.toggle('scrolled', window.scrollY > 8); }, { passive: true });
+
+// ---------- режимы страницы ----------
+let mode = 'landing';
+function setMode(m) {
+  mode = m;
+  const inApp = m !== 'landing';
+  landing.hidden = inApp;
+  app.hidden = !inApp;
+  nav.hidden = inApp;
+  topCta.hidden = inApp;
+  countEl.hidden = m !== 'test';
+  ticks.hidden = m !== 'test';
+  window.scrollTo({ top: 0 });
+}
+function show(html, anim = true) {
+  screenEl.innerHTML = `<section class="screen${anim ? ' anim' : ''}">${html}</section>`;
+}
+function goLanding() {
+  hist('replaceState', null, location.pathname);
+  setMode('landing');
+  renderResume();
+}
+
+$$('[data-start]').forEach((b) => b.addEventListener('click', () => startTest(false)));
+$('#home-link').addEventListener('click', (e) => { e.preventDefault(); goLanding(); });
+window.addEventListener('popstate', () => {
+  const st = history.state;
+  if (st && st.view === 'test') { setMode('test'); renderBlock(); }
+  else if (!new URLSearchParams(location.search).get('r')) goLanding();
+});
+
+function startTest(skipIntro) {
+  hist('pushState', { view: 'test' }, location.pathname + '#test');
+  setMode('test');
+  if (done() === 0 && !skipIntro) return renderIntro();
+  if (done() === 0) { S.idx = 0; return renderBlock(); }
+  const firstEmpty = S.answers.findIndex((a) => !a);
+  S.idx = firstEmpty === -1 ? N - 1 : firstEmpty;
+  renderBlock();
+}
+
+// ---------- инструкция ----------
+function renderIntro() {
+  countEl.textContent = '';
+  drawTicks(-1);
+  show(`<div class="intro">
+    <h2>Как проходить тест</h2>
+    <p>В каждом из 24 блоков четыре фразы. Выберите сначала ту, что больше всего про вас, потом ту, что меньше всего.</p>
+    <div class="demo" aria-hidden="true">
+      <div class="opt most"><span class="key">1</span><span class="txt">Говорю прямо, без намёков</span><span class="tag">Больше всего</span></div>
+      <div class="opt"><span class="key">2</span><span class="txt">Говорю живо и с юмором</span></div>
+      <div class="opt least"><span class="key">3</span><span class="txt">Говорю мягко и тактично</span><span class="tag">Меньше всего</span></div>
+      <div class="opt"><span class="key">4</span><span class="txt">Говорю точно и по делу</span></div>
+    </div>
+    <ul class="steps">
+      <li>Думайте о том, как вы ведёте себя на работе обычно, а не как хотели бы.</li>
+      <li>Не задерживайтесь долго: первая реакция точнее.</li>
+      <li>Прогресс сохраняется, можно вернуться к любому блоку.</li>
+    </ul>
+    <button class="btn" type="button" id="go">Начать</button>
+  </div>`);
+  $('#go').onclick = () => { S.idx = 0; renderBlock(); };
+}
+
+// ---------- блок ----------
+function drawTicks(cur) {
+  ticks.innerHTML = ITEMS.map((_, i) => `<i class="${S.answers[i] ? 'on' : i === cur ? 'cur' : ''}"></i>`).join('');
+}
+
+let advanceTimer = null;
+function renderBlock(anim = true) {
+  clearTimeout(advanceTimer);
+  const i = S.idx;
+  const it = ITEMS[i];
+  const a = S.answers[i] || S.pick || {};
+  const m = a.m || null, l = a.l || null;
+  countEl.textContent = `Блок ${i + 1} из ${N}`;
+  drawTicks(i);
+  const ask = !m ? 'Что больше всего про вас?' : !l ? 'А что меньше всего?' : 'Блок заполнен';
+  const sub = !m ? 'Выберите одну фразу из четырёх.' : !l ? 'Выберите одну из оставшихся трёх.' : 'Чтобы изменить выбор, нажмите на фразу ещё раз.';
+  show(`<div class="q">
+    <h2 class="ask" id="ask">${ask}</h2>
+    <p class="sub" aria-live="polite">${sub}</p>
+    <div class="opts" role="group" aria-labelledby="ask">
+      ${it.options.map((o, n) => {
+        const cls = o.style === m ? 'most' : o.style === l ? 'least' : '';
+        const tag = o.style === m ? '<span class="tag">Больше всего</span>' : o.style === l ? '<span class="tag">Меньше всего</span>' : '';
+        return `<button type="button" class="opt ${cls}" data-s="${o.style}" aria-pressed="${!!cls}"><span class="key">${n + 1}</span><span class="txt">${esc(o.text)}</span>${tag}</button>`;
+      }).join('')}
+    </div>
+    <div class="q-foot">
+      <button class="text-btn" type="button" id="prev">Назад</button>
+      <span class="kbd">Можно отвечать клавишами 1-4</span>
+      <button class="btn line small" type="button" id="next" ${m && l ? '' : 'disabled'}>${i === N - 1 ? 'Завершить' : 'Дальше'}</button>
+    </div>
+  </div>`, anim);
+  $$('.opt', screenEl).forEach((b) => b.addEventListener('click', () => choose(b.dataset.s)));
+  $('#next').onclick = next;
+  $('#prev').onclick = back;
+}
+
+function choose(style) {
+  const i = S.idx;
+  const cur = S.answers[i] || S.pick || { m: null, l: null };
+  let { m, l } = cur;
+  if (!m) m = style;
+  else if (style === m) { m = null; l = null; }
+  else if (style === l) l = null;
+  else l = style;
+
+  if (m && l) {
+    S.answers[i] = { m, l };
+    S.pick = null;
+    save();
+    renderBlock(false);
+    advanceTimer = setTimeout(next, 380);
+  } else {
+    S.answers[i] = null;
+    S.pick = { m, l };
+    save();
+    renderBlock(false);
+  }
+}
+
+function next() {
+  clearTimeout(advanceTimer);
+  if (!S.answers[S.idx]) return;
+  if (S.idx < N - 1) {
+    S.idx += 1;
+    save();
+    return renderBlock();
+  }
+  const firstEmpty = S.answers.findIndex((a) => !a);
+  if (firstEmpty !== -1) { S.idx = firstEmpty; save(); return renderBlock(); }
+  finish();
+}
+function back() {
+  clearTimeout(advanceTimer);
+  S.pick = null;
+  if (S.idx > 0) { S.idx -= 1; save(); renderBlock(); }
+  else if (history.state && history.state.view === 'test') history.back();
+  else goLanding();
+}
+
+document.addEventListener('keydown', (e) => {
+  if (mode !== 'test' || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (!$('.opts', screenEl)) return;
+  const n = Number(e.key);
+  if (n >= 1 && n <= 4) {
+    e.preventDefault();
+    choose(ITEMS[S.idx].options[n - 1].style);
+  } else if (e.key === 'ArrowLeft' || e.key === 'Backspace') {
+    if (e.target.matches('input, textarea')) return;
+    e.preventDefault(); back();
+  } else if (e.key === 'ArrowRight' || e.key === 'Enter') {
+    if (S.answers[S.idx]) { e.preventDefault(); next(); }
+  }
+});
+
+// ---------- завершение ----------
+function clearProgress() { store.del(KEY); S = fresh(); }
+
+function finish() {
+  const r = buildResult(score(S.answers));
+  // Ответы стираем только когда результат показан: если человек уйдёт с шага с почтой, ничего не потеряется.
+  if (SETTINGS.EMAIL_GATE && store.get(SUB_KEY) !== r.code) return renderGate(r);
+  clearProgress();
+  openResult(r);
+}
+
+function openResult(r, banner = null) {
+  hist('replaceState', { view: 'result' }, `${location.pathname}?r=${r.code}`);
+  setMode('result');
+  renderResult(r, banner);
+}
+
+// ---------- почти готово ----------
+function seriesHTML() {
+  return `<ul class="mini-series">
+    <li><i>1</i><div><b>Сразу</b><span>Результат: профиль, ведущий стиль, сильные стороны и риски</span></div></li>
+    <li><i>2</i><div><b>Через 2 дня</b><span>Ваш стиль управления и практика на неделю</span></div></li>
+    <li><i>3</i><div><b>Через 5 дней</b><span>Как работать с людьми других стилей</span></div></li>
+  </ul>`;
+}
+function formHTML(label) {
+  return `<form class="form" id="form" novalidate>
+    <input class="field" name="name" autocomplete="given-name" placeholder="Имя (необязательно)" maxlength="60">
+    <input class="field" name="email" type="email" autocomplete="email" inputmode="email" placeholder="Ваш email" maxlength="254" required>
+    <label class="consent"><input type="checkbox" name="consent"><span>Я соглашаюсь получить результат и серию из трёх писем с разбором. Отписаться можно в любом письме.</span></label>
+    <div class="hp" aria-hidden="true"><label>Сайт <input name="website" tabindex="-1" autocomplete="off"></label></div>
+    <button class="btn" type="submit" id="send">${label}</button>
+    <p class="msg" id="msg" role="status"></p>
+  </form>`;
+}
+
+function renderGate(r) {
+  hist('replaceState', { view: 'gate' }, location.pathname + '#gate');
+  setMode('gate');
+  show(`<div class="gate">
+    <div>
+      <h2>Почти готово</h2>
+      <p class="lead">Куда прислать результат? Покажем его сразу на экране и продублируем на почту вместе с разбором вашего стиля управления.</p>
+      ${formHTML('Показать результат')}
+    </div>
+    <aside class="gate-side"><h3>Что придёт на почту</h3>${seriesHTML()}</aside>
+  </div>`);
+  bindForm(r, (email) => { clearProgress(); openResult(r, { email }); });
+  setTimeout(() => $('#form [name=email]')?.focus({ preventScroll: true }), 50);
+}
+
+function bindForm(r, onSuccess) {
+  const form = $('#form');
+  const msg = $('#msg');
+  const btn = $('#send');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    msg.className = 'msg'; msg.textContent = '';
+    const email = form.email.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+      msg.className = 'msg err'; msg.textContent = 'Проверьте адрес почты: похоже, в нём опечатка.'; form.email.focus(); return;
+    }
+    if (!form.consent.checked) {
+      msg.className = 'msg err'; msg.textContent = 'Отметьте согласие, чтобы мы могли отправить письма.'; return;
+    }
+    if (SETTINGS.PREVIEW) {
+      store.set(SUB_KEY, r.code);
+      return onSuccess(email, true);
+    }
+    btn.disabled = true;
+    const label = btn.textContent;
+    btn.textContent = 'Отправляем...';
+    try {
+      const res = await fetch(SETTINGS.API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, name: form.name.value.trim(), code: r.code, consent: true, website: form.website.value }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) throw new Error(data.error || 'Письмо не отправилось. Попробуйте ещё раз через минуту.');
+      store.set(SUB_KEY, r.code);
+      onSuccess(email, false);
+    } catch (err) {
+      msg.className = 'msg err';
+      msg.textContent = err.message === 'Failed to fetch' ? 'Нет связи с сервером. Проверьте интернет и попробуйте ещё раз.' : err.message;
+      btn.disabled = false; btn.textContent = label;
+    }
+  });
+}
+
+// ---------- результат ----------
+function divBar(v, k, scale) {
+  const w = (Math.min(Math.abs(v), scale) / scale) * 50;
+  const st = STYLES[k];
+  const left = v >= 0 ? 50 : 50 - w;
+  return `<div class="dv" role="img" aria-label="${esc(st.name)}: ${fmt(v)}"><i data-w="${w}" data-left="${left}" style="left:50%;width:0;background:${v >= 0 ? st.color : st.soft};${v < 0 ? `box-shadow:inset 0 0 0 1.5px ${st.color}55` : ''}"></i></div>`;
+}
+
+function sentHTML(email, preview, again = false) {
+  return `<div class="sent">
+    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#3E8E63"/><path d="M10 17.5l4.6 4.6L24 12.6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div>${preview
+      ? '<b>Это превью: письма не отправляются</b><p>На задеплоенном сайте результат и разбор уйдут на указанную почту через Resend.</p>'
+      : again
+        ? '<b>Разбор уже отправлен вам на почту</b><p>Если письма нет, загляните в «Промоакции» или «Спам».</p>'
+        : `<b>Результат отправлен${email ? ` на ${esc(email)}` : ''}</b><p>Письмо придёт в течение минуты. Если его нет, загляните в «Промоакции» или «Спам». Следующее письмо придёт через 2 дня.</p>`}
+    </div>
+  </div>`;
+}
+
+function renderResult(r, banner) {
+  const P = STYLES[r.primary];
+  const Q = r.second ? STYLES[r.second] : null;
+  const strengths = Q ? [...P.strengths.slice(0, 3), ...Q.strengths.slice(0, 2)] : P.strengths;
+  const risks = Q ? [...P.risks.slice(0, 3), ...Q.risks.slice(0, 1)] : P.risks;
+  const scale = Math.max(12, ...STYLE_ORDER.map((k) => Math.abs(r.scores[k])));
+  const lettersHTML = (r.flat ? STYLE_ORDER : r.letters.split('')).map((k) => `<span style="color:${STYLES[k].color}">${k}</span>`).join('');
+  const subbed = store.get(SUB_KEY) === r.code;
+  const opp = STYLES[OPPOSITE[r.primary]];
+
+  show(`<div class="res">
+    <div class="res-hero">
+      <div>
+        <p class="label">${r.flat ? 'Ваш результат' : r.second ? 'Ваш стиль: сочетание двух' : 'Ваш ведущий стиль'}</p>
+        <div class="letters" aria-hidden="true">${lettersHTML}</div>
+        <h1>${esc(r.name)}</h1>
+        <p class="tagline">${esc(r.tagline)}</p>
+        <p class="desc">${esc(r.desc)}</p>
+        <div class="scoreline num" aria-label="Баллы по стилям">${STYLE_ORDER.map((k) => `<span><b style="color:${STYLES[k].ink}">${k}</b>${fmt(r.scores[k])}</span>`).join('')}</div>
+      </div>
+      <div class="compass">${compass({ point: r.point, active: r.flat ? null : [r.primary, r.second].filter(Boolean) })}</div>
+    </div>
+
+    ${banner ? `<div style="margin-bottom:32px">${sentHTML(banner.email, SETTINGS.PREVIEW)}</div>` : ''}
+
+    <section class="r-sec">
+      <h2>Ваш профиль</h2>
+      <p class="sub">Чем дальше полоса вправо, тем сильнее стиль проявляется сейчас. Влево: стиль, к которому вы прибегаете реже.</p>
+      <div class="prof">
+        ${r.sorted.map((k) => `<div class="prow">
+          <div class="nm"><span class="l" style="color:${STYLES[k].color}">${k}</span><div><b>${esc(STYLES[k].name)}</b><small>${intensity(r.scores[k])}</small></div></div>
+          ${divBar(r.scores[k], k, scale)}
+          <div class="val num">${fmt(r.scores[k])}</div>
+          <p class="short">${esc(STYLES[k].short)}</p>
+        </div>`).join('')}
+      </div>
+    </section>
+
+    <section class="r-sec">
+      <div class="cols">
+        <div><h3>Сильные стороны</h3><ul class="list">${strengths.map((s) => `<li><span class="mk" style="background:var(--s-soft);color:var(--s-ink)">+</span><span>${esc(s)}</span></li>`).join('')}</ul></div>
+        <div><h3>На что обратить внимание</h3><ul class="list">${risks.map((s) => `<li><span class="mk" style="background:var(--d-soft);color:var(--d-ink)">!</span><span>${esc(s)}</span></li>`).join('')}</ul></div>
+      </div>
+    </section>
+
+    <section class="r-sec">
+      <h2>Как вы руководите</h2>
+      <p class="sub">${r.flat ? `Ровный профиль, поэтому ниже описан стиль с самым высоким баллом: ${esc(P.name.toLowerCase())}.` : `По ведущему стилю: ${esc(P.name.toLowerCase())}.`}</p>
+      <ul class="list">${P.manager.map((s) => `<li><span class="mk" style="background:var(--mist);color:var(--ink)">&#8250;</span><span>${esc(s)}</span></li>`).join('')}</ul>
+      <div class="facts">
+        <div><b>Что заряжает</b><p>${esc(cap(P.motivators))}.</p></div>
+        <div><b>Что выбивает</b><p>${esc(cap(P.drains))}.</p></div>
+        <div><b>Под давлением</b><p>${esc(P.stress)}</p></div>
+      </div>
+    </section>
+
+    <section class="r-sec">
+      <h2>Что развивать</h2>
+      <p class="sub">Сложнее всего обычно с людьми противоположного стиля ${OPPOSITE[r.primary]} («${esc(opp.name)}»). Эти шаги помогают сгладить разницу и не перегибать свои сильные стороны.</p>
+      <ul class="list">${P.growth.map((s) => `<li><span class="mk" style="background:var(--c-soft);color:var(--c-ink)">&#8593;</span><span>${esc(s)}</span></li>`).join('')}</ul>
+    </section>
+
+    ${banner ? '' : `<section class="r-sec">
+      ${subbed ? sentHTML('', false, true) : `<div class="mailbox">
+        <div><h2>Разбор стиля на почту</h2><p>Пришлём результат, а затем два письма: про ваш стиль управления и про то, как работать с людьми других стилей.</p></div>
+        <div id="mail-slot">${formHTML('Получить разбор')}</div>
+      </div>`}
+    </section>`}
+
+    <section class="r-sec">
+      <div class="res-actions">
+        ${SETTINGS.PREVIEW ? '' : '<button class="btn" type="button" id="copy">Скопировать ссылку на результат</button>'}
+        <button class="btn line" type="button" id="again">Пройти заново</button>
+        <span class="msg ok" id="copy-msg" role="status"></span>
+      </div>
+      <p class="small-print">DISC описывает поведение, а не способности, и не делит людей на «хороших» и «плохих». Результат зависит от роли и нагрузки и может меняться со временем. Используйте его для самопонимания и разговора с командой, а не как единственное основание для решений о людях.</p>
+    </section>
+  </div>`);
+
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    $$('.dv i', screenEl).forEach((el) => { el.style.left = el.dataset.left + '%'; el.style.width = el.dataset.w + '%'; });
+  }));
+
+  if (!subbed && !banner) bindForm(r, (email, preview) => {
+    $('#mail-slot').innerHTML = sentHTML(email, preview).replace('class="sent"', 'class="sent" style="background:#fff"');
+  });
+  if ($('#copy')) $('#copy').onclick = async () => {
+    const url = `${location.origin}${location.pathname}?r=${r.code}`;
+    const msg = $('#copy-msg');
+    try { await navigator.clipboard.writeText(url); msg.textContent = 'Ссылка скопирована'; }
+    catch { msg.textContent = url; }
+  };
+  $('#again').onclick = () => { S = fresh(); save(); startTest(true); };
+}
+// ---------- запуск ----------
+(function boot() {
+  const code = new URLSearchParams(location.search).get('r');
+  const s = code && decodeResult(code);
+  if (s) return openResult(buildResult(s));
+  if (location.hash === '#test' && done() > 0) { hist('replaceState', { view: 'test' }, location.pathname + '#test'); setMode('test'); return renderBlock(); }
+  if (location.hash === '#test' || location.hash === '#gate') hist('replaceState', null, location.pathname);
+})();
+</script>
+</body>
+</html>
