@@ -10,7 +10,7 @@ export function env() {
     from: process.env.MAIL_FROM || `${CONFIG.brand} <onboarding@resend.dev>`,
     replyTo: process.env.MAIL_REPLY_TO || '',
     segmentId: process.env.RESEND_SEGMENT_ID || '',
-    siteUrl: (process.env.SITE_URL || '').replace(/\/+$/, ''),
+    siteUrl: (process.env.SITE_URL || CONFIG.siteUrl || '').replace(/\/+$/, ''),
     allowedOrigin: process.env.ALLOWED_ORIGIN || '',
     // Секрет для ссылок отписки. Если не задан, берём производный от ключа Resend.
     secret: process.env.UNSUBSCRIBE_SECRET || crypto.createHash('sha256').update('unsub:' + apiKey).digest('hex'),
