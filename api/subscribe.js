@@ -67,12 +67,15 @@ export default async function handler(req, res) {
   const r = buildResult(scores);
   const site = siteUrlFrom(req, cfg);
   const resultUrl = `${site}/?r=${r.code}`;
-  const unsubBase = `${site}/api/unsubscribe?t=`;
+  // Если сайт живёт в подпапке чужого домена (SITE_URL=https://hr-mind.com/tests/...), ссылка сразу со слешем:
+  // там включён trailingSlash, и без слеша был бы редирект, по которому отписка в один клик из Gmail не пойдёт.
+  const inSubfolder = new URL(site).pathname.replace(/\/+$/, '') !== '';
+  const unsubBase = `${site}/api/unsubscribe${inSubfolder ? '/' : ''}?t=`;
   const tags = [{ name: 'style', value: r.key }];
 
   const message = (tpl, token, extra = {}) => {
     const unsubUrl = unsubBase + token;
-    const m = tpl({ r, name, resultUrl, siteUrl: site, unsubUrl, ...extra });
+    const m = tpl({ r, name, resultUrl, siteUrl: `${site}/`, unsubUrl, ...extra });
     return {
       from: cfg.from,
       to: [email],

@@ -484,7 +484,7 @@ import {
 const SETTINGS = {
   // true: почту просим до показа результата (шаг «Почти готово»). false: результат сразу, почта по желанию.
   EMAIL_GATE: true,
-  API_URL: '/api/subscribe',
+  API_URL: 'api/subscribe', // относительный: сайт может жить в подпапке (hr-mind.com/tests/...)
   PREVIEW: !!window.__PREVIEW__,
 };
 
